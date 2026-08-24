@@ -1,0 +1,70 @@
+/* lab.css — Grammar Lab specific styles (complements style.css Y2K theme) */
+.lab-container {
+  background: var(--card-bg);
+  border: var(--border-thick);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-hard);
+  margin-bottom: 2rem;
+}
+.lab-header {
+  font-family: var(--font-bubble);
+  font-size: 1.8rem;
+  color: var(--hot-pink);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lab-grammar-input {
+  width: 100%;
+  min-height: 180px;
+  background: #0A0014;
+  border: var(--border-thick);
+  border-color: var(--y2k-purple);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  color: var(--electric-lime);
+  line-height: 1.7;
+  resize: vertical;
+}
+.lab-output {
+  background: #0A0014;
+  border: var(--border-thick);
+  border-color: var(--y2k-purple);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  color: var(--electric-lime);
+  overflow-x: auto;
+  min-height: 120px;
+  margin-top: 1rem;
+}
+.lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid #0A0014;
+  margin-right: 0.5rem;
+}
+.lab-badge.ll1 { background: var(--electric-lime); color: #0A0014; }
+.lab-badge.slr { background: var(--y2k-blue); color: #fff; }
+.lab-badge.lalr { background: var(--y2k-purple); color: #fff; }
+.lab-badge.conflict { background: var(--hot-pink); color: #fff; }
+.lab-svg-wrap {
+  background: #0A0014;
+  border: var(--border-thick);
+  border-color: var(--y2k-purple);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  overflow-x: auto;
+  box-shadow: 5px 5px 0 var(--y2k-purple);
+  margin-top: 1rem;
+}

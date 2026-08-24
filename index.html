@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Compiler Visualised</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lab.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Boogaloo&family=Space+Grotesk:wght@300;400;500;600;700&family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Glitter cursor canvas -->
+    <canvas id="glitterCanvas"></canvas>
+    <canvas id="bgCanvas"></canvas>
+    <div class="y2k-bg-pattern"></div>
+    <div class="y2k-grid"></div>
+
+    
+    <div class="modal-overlay hidden" id="kbdModal">
+        <div class="kbd-modal">
+            <button class="kbd-modal-close" id="kbdModalClose">✕</button>
+            <h2>⌨ Keyboard Shortcuts</h2>
+            <div class="kbd-row"><span>Run pipeline</span><span class="kbd-key">Ctrl + Enter</span></div>
+            <div class="kbd-row"><span>Parse string (playground)</span><span class="kbd-key">P</span></div>
+            <div class="kbd-row"><span>Toggle dark mode</span><span class="kbd-key">D</span></div>
+            <div class="kbd-row"><span>Next algorithm</span><span class="kbd-key">→</span></div>
+            <div class="kbd-row"><span>Prev algorithm</span><span class="kbd-key">←</span></div>
+            <div class="kbd-row"><span>Step forward (animator)</span><span class="kbd-key">.</span></div>
+            <div class="kbd-row"><span>Step back (animator)</span><span class="kbd-key">,</span></div>
+            <div class="kbd-row"><span>Export results JSON</span><span class="kbd-key">E</span></div>
+            <div class="kbd-row"><span>Show this panel</span><span class="kbd-key">?</span></div>
+            <div class="kbd-row"><span>Close modal</span><span class="kbd-key">Esc</span></div>
+        </div>
+    </div>
+
+    <!-- ── MARQUEE TICKER ── -->
+    <div class="ticker-wrap" aria-hidden="true">
+        <div class="ticker-content" id="tickerContent">
+            <span>✦ Compiler Visualised by Rahul Raj Singh ✦</span>
+            <span class="ticker-star">★</span>
+            <span>LL(1) PREDICTIVE PARSING</span>
+            <span class="ticker-star">★</span>
+            <span>FIRST &amp; FOLLOW SETS</span>
+            <span class="ticker-star">★</span>
+            <span>LR(0) · SLR(1) · LALR(1) · CLR(1)</span>
+            <span class="ticker-star">★</span>
+            <span>OPERATOR PRECEDENCE</span>
+            <span class="ticker-star">★</span>
+            <span>THREE ADDRESS CODE</span>
+            <span class="ticker-star">★</span>
+            <span>x86 ASSEMBLY OUTPUT</span>
+            <span class="ticker-star">★</span>
+            <span>6 PARSING ALGORITHMS</span>
+            <span class="ticker-star">★</span>
+            <!-- duplicate for seamless loop -->
+            <span>✦  Compiler Visualised by Rahul Raj Singh  ✦</span>
+            <span class="ticker-star">★</span>
+            <span>LL(1) PREDICTIVE PARSING</span>
+            <span class="ticker-star">★</span>
+            <span>FIRST &amp; FOLLOW SETS</span>
+            <span class="ticker-star">★</span>
+            <span>LR(0) · SLR(1) · LALR(1) · CLR(1)</span>
+            <span class="ticker-star">★</span>
+            <span>OPERATOR PRECEDENCE</span>
+            <span class="ticker-star">★</span>
+            <span>THREE ADDRESS CODE</span>
+            <span class="ticker-star">★</span>
+            <span>x86 ASSEMBLY OUTPUT</span>
+            <span class="ticker-star">★</span>
+            <span>6 PARSING ALGORITHMS</span>
+            <span class="ticker-star">★</span>
+        </div>
+    </div>
+
+    <nav class="cyber-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+                <span class="logo-text">COMPILER<span class="accent"> Visualised</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#phases"><i class="fas fa-layer-group"></i> Phases</a>
+                <a href="#parsers"><i class="fas fa-code-branch"></i> Parsers</a>
+                <a href="#algorithms"><i class="fas fa-cogs"></i> Workbench</a>
+                <a href="#ll1"><i class="fas fa-table"></i> LL(1)</a>
+                <a href="#lr"><i class="fas fa-sitemap"></i> LR Family</a>
+                <a href="#pipeline"><i class="fas fa-play-circle"></i> Pipeline</a>
+                <a href="#parser-playground" style="color:var(--hot-pink);font-weight:700"><i class="fas fa-terminal"></i> Playground</a>
+            </div>
+            <button class="dark-toggle" id="darkToggle">🌙 Dark</button>
+            <span class="kbd-badge" id="kbdOpenBtn" title="Keyboard shortcuts">⌨ ?</span>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#phases">Phases</a>
+            <a href="#parsers">Parsers</a>
+            <a href="#algorithms">Workbench</a>
+            <a href="#ll1">LL(1)</a>
+            <a href="#lr">LR Family</a>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#parser-playground">Playground</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ── HERO ── -->
+        <section class="hero">
+            <div class="hero-particles" id="heroParticles">
+                <div class="y2k-star">✦</div>
+                <div class="y2k-star">★</div>
+                <div class="y2k-star">✧</div>
+                <div class="y2k-star">✶</div>
+                <div class="y2k-star">✸</div>
+            </div>
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    created by Rahul Raj Singh
+                </div>
+                <h1 class="hero-title">
+                   
+                    <span class="title-line accent-line" style="--d:1">COMPILER</span>
+                    <span class="title-line dim-line" style="--d:2">VISUALIZED✦</span>
+                </h1>
+                <p class="hero-sub">
+                    LL(1) · LR(0) · SLR(1) · LALR(1) · CLR(1) · Operator Precedence<br>
+                    <span class="mono-text">FIRST/FOLLOW · Items Construction · Tables · Full Compiler Pipeline</span>
+                </p>
+                <div class="hero-cta">
+                    <a href="#pipeline" class="cta-primary"><i class="fas fa-play"></i> Run Pipeline</a>
+                    <a href="#algorithms" class="cta-secondary"><i class="fas fa-code-branch"></i> Explore Algorithms</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-pill"><span class="stat-num">6</span><span class="stat-label">Algorithms</span></div>
+                    <div class="stat-pill"><span class="stat-num">∞</span><span class="stat-label">Grammars</span></div>
+                    <div class="stat-pill"><span class="stat-num">6</span><span class="stat-label">Phases</span></div>
+                </div>
+            </div>
+            <div class="hero-terminal">
+                <div class="terminal-bar">
+                    <span class="t-dot red"></span><span class="t-dot yellow"></span><span class="t-dot green"></span>
+                    <span class="t-title">compilervisualised_rahul</span>
+                </div>
+                <div class="terminal-body" id="heroTerminal"></div>
+            </div>
+        </section>
+
+        <div class="token-strip" aria-hidden="true">
+            <div class="token-strip-inner" id="tokenStrip">
+                <span class="token-chip-strip"><span class="kw">KEYWORD</span>(if) <span class="op">OPERATOR</span>(+) <span class="num">NUMBER</span>(42) <span class="kw">IDENTIFIER</span>(x) <span class="op">DELIMITER</span>(;)</span>
+                <span class="token-chip-strip">FIRST(E) = { id, num, ( } · FOLLOW(E') = { ), $ }</span>
+                <span class="token-chip-strip">SHIFT · REDUCE · GOTO · ACCEPT ✦ LR(0) CANONICAL</span>
+                <span class="token-chip-strip"><span class="kw">mov</span> eax, [x] · <span class="op">imul</span> eax, [z] · <span class="num">add</span> eax, [y]</span>
+                <!-- dup -->
+                <span class="token-chip-strip"><span class="kw">KEYWORD</span>(if) <span class="op">OPERATOR</span>(+) <span class="num">NUMBER</span>(42) <span class="kw">IDENTIFIER</span>(x) <span class="op">DELIMITER</span>(;)</span>
+                <span class="token-chip-strip">FIRST(E) = { id, num, ( } · FOLLOW(E') = { ), $ }</span>
+                <span class="token-chip-strip">SHIFT · REDUCE · GOTO · ACCEPT ✦ LR(0) CANONICAL</span>
+                <span class="token-chip-strip"><span class="kw">mov</span> eax, [x] · <span class="op">imul</span> eax, [z] · <span class="num">add</span> eax, [y]</span>
+            </div>
+        </div>
+
+        <!-- ── COMPILER PHASES ── -->
+        <section id="phases" class="section-container">
+            <div class="section-header">
+                <div class="section-tag">01 — FUNDAMENTALS</div>
+                <h2 class="section-title"><span class="bracket">〈</span> COMPILER PHASES <span class="bracket">〉</span></h2>
+                <p class="section-desc">The complete journey from source code to executable machine code — six phases .</p>
+            </div>
+            <div class="phases-timeline" id="phasesGrid"></div>
+        </section>
+
+        <section id="parsers" class="section-container">
+            <div class="section-header">
+                <div class="section-tag">02 — CLASSIFICATION</div>
+                <h2 class="section-title"><span class="bracket">⟦</span> PARSER TAXONOMY <span class="bracket">⟧</span></h2>
+                <p class="section-desc">Top-Down vs Bottom-Up: Complete classification with algorithms</p>
+            </div>
+            <div id="parserOverview"></div>
+        </section>
+
+        
+        <section id="algorithms" class="section-container">
+            <div class="section-header">
+                <div class="section-tag">03 — INTERACTIVE</div>
+                <h2 class="section-title"><span class="bracket">⎡</span> ALGORITHM WORKBENCH <span class="bracket">⎦</span></h2>
+                <p class="section-desc">Select any parsing algorithm · See construction rules · Tables · Step-by-step simulation</p>
+            </div>
+            <div class="algorithm-selector" id="algoSelector">
+                <button class="algo-btn active" data-algo="ll1">LL(1) Predictive</button>
+                <button class="algo-btn" data-algo="lr0">LR(0)</button>
+                <button class="algo-btn" data-algo="slr">SLR(1)</button>
+                <button class="algo-btn" data-algo="lalr">LALR(1)</button>
+                <button class="algo-btn" data-algo="clr">CLR(1)</button>
+                <button class="algo-btn" data-algo="op">Operator Precedence</button>
+            </div>
+            <div id="algorithmDisplay" class="algorithm-display"></div>
+
+            <!-- Step animator (new feature) -->
+            <div class="step-animator" id="stepAnimator">
+                <h4>⚡ Step-by-Step Trace Animator</h4>
+                <div class="step-controls">
+                    <button class="step-nav-btn" id="stepFirst">⏮ First</button>
+                    <button class="step-nav-btn" id="stepPrev">◀ Prev</button>
+                    <span class="step-counter" id="stepCounter">— / —</span>
+                    <button class="step-nav-btn" id="stepNext">Next ▶</button>
+                    <button class="step-nav-btn" id="stepLast">Last ⏭</button>
+                    <button class="step-nav-btn" id="stepPlay">▶ Auto Play</button>
+                </div>
+                <div class="step-display" id="stepDisplay">
+                    <div class="sd-stack">STACK: <span id="sdStack">—</span></div>
+                    <div class="sd-input">INPUT: <span id="sdInput">—</span></div>
+                    <div class="sd-action">ACTION: <span id="sdAction">select an algorithm above</span></div>
+                </div>
+                <div class="step-progress"><div class="step-progress-fill" id="stepProgressFill" style="width:0%"></div></div>
+            </div>
+        </section>
+
+        <!-- ── LL(1) DEEP DIVE ── -->
+        <section id="ll1" class="section-container">
+            <div class="section-header">
+                <div class="section-tag">04 — LL(1) DEEP DIVE</div>
+                <h2 class="section-title"><span class="bracket">⧩</span> LL(1) TABLE CONSTRUCTION <span class="bracket">⧩</span></h2>
+                <p class="section-desc">Complete FIRST/FOLLOW computation with table generation algorithm</p>
+            </div>
+            <div id="ll1DeepDive"></div>
+        </section>
+
+        <!-- ── LR FAMILY ── -->
+        <section id="lr" class="section-container">
+            <div class="section-header">
+                <div class="section-tag">05 — LR FAMILY</div>
+                <h2 class="section-title"><span class="bracket">⦅</span> LR ITEMS &amp; STATES <span class="bracket">⦆</span></h2>
+                <p class="section-desc">LR(0) items · Closure · Goto · Canonical Collection · Parsing Tables</p>
+            </div>
+            <div id="lrDeepDive"></div>
+        </section>
+
+        <!-- ── COMPILER PIPELINE ── -->
+        <section id="pipeline" class="section-container">
+            <div class="section-header">
+                <div class="section-tag">06 — LIVE COMPILER</div>
+                <h2 class="section-title"><span class="bracket">〈</span> COMPLETE COMPILER PIPELINE <span class="bracket">〉</span></h2>
+                <p class="section-desc">Enter an arithmetic expression and watch it compile through all 6 phases ✦</p>
+            </div>
+            <div class="pipeline-input-card">
+                <div class="input-label"><i class="fas fa-keyboard"></i> SOURCE EXPRESSION</div>
+                <textarea id="compilerInput" class="source-input" placeholder="Enter an arithmetic expression...&#10;e.g.  x + y * z&#10;e.g.  10 + 20 * 3&#10;e.g.  (a + b) * (c + d)">x + y * z</textarea>
+                <div class="pipeline-controls">
+                    <button id="runCompilerBtn" class="run-btn"><i class="fas fa-play"></i> Compile &amp; Trace</button>
+                    <div id="pipelineStatus"></div>
+                </div>
+                <!-- Export strip (new feature) -->
+                <div class="export-strip" id="exportStrip" style="display:none">
+                    <button class="export-btn" id="exportJSON"><i class="fas fa-file-code"></i> Export JSON</button>
+                    <button class="export-btn" id="exportTAC"><i class="fas fa-file-alt"></i> Export TAC</button>
+                    <button class="export-btn" id="exportASM"><i class="fas fa-file"></i> Export ASM</button>
+                    <button class="export-btn" id="exportTokens"><i class="fas fa-list"></i> Export Tokens</button>
+                </div>
+            </div>
+            <div id="compilerPipeline"></div>
+
+            <!-- Parse tree visualization (new feature) -->
+            <div class="parse-tree-section" id="parseTreeSection" style="display:none">
+                <div class="deep-card">
+                    <h3><i class="fas fa-tree"></i> Parse Tree Visualization</h3>
+                    <div class="parse-tree-canvas-wrap">
+                        <canvas id="parseTreeCanvas" height="320"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── GRAMMAR EDITOR ── -->
+        <section id="grammar" class="section-container">
+            <div class="section-header">
+                <div class="section-tag">07 — CUSTOM GRAMMAR</div>
+                <h2 class="section-title"><span class="bracket">⟦</span> GRAMMAR EDITOR <span class="bracket">⟧</span></h2>
+                <p class="section-desc">Define your own LL(1) grammar and instantly rebuild the parsing table ✦</p>
+            </div>
+            <div class="grammar-editor-layout">
+                <div class="grammar-input-card">
+                    <div class="input-label"><i class="fas fa-pencil-alt"></i> GRAMMAR DEFINITION</div>
+                    <textarea id="grammarEditor" class="source-input grammar-input">E → T E'
+E' → + T E' | ε
+T → F T'
+T' → * F T' | ε
+F → ( E ) | id | num</textarea>
+                    <div class="pipeline-controls">
+                        <button id="updateGrammarBtn" class="run-btn"><i class="fas fa-sync-alt"></i> Rebuild Table</button>
+                        <div id="grammarStatus"></div>
+                    </div>
+                    <div id="grammarCheckBadge"></div>
+                    <div class="grammar-hint">Use → for rules, | for alternatives, <code>ε</code> for epsilon</div>
+                </div>
+                <div class="grammar-preview">
+                    <div class="input-label"><i class="fas fa-eye"></i> GRAMMAR RULES PREVIEW</div>
+                    <div id="grammarPreview" class="grammar-preview-body"></div>
+                </div>
+            </div>
+            <div id="ll1TableDisplay"></div>
+        </section>
+
+        <!-- ── INTERACTIVE PARSER PLAYGROUND ── -->
+        <section id="parser-playground" class="section-container">
+            <div class="section-header">
+                <div class="section-tag">08 — INTERACTIVE PARSER</div>
+                <h2 class="section-title"><span class="bracket">⟨</span> PARSER PLAYGROUND <span class="bracket">⟩</span></h2>
+                <p class="section-desc">Define any LL(1) grammar, enter tokens, watch the predictive parser trace every step ✦</p>
+            </div>
+            <div class="playground-layout">
+                <div class="playground-left">
+                    <div class="playground-card">
+                        <div class="pg-card-header">
+                            <i class="fas fa-pencil-alt"></i>
+                            <span>Grammar Definition</span>
+                            <div class="pg-examples">
+                                <button class="pg-example-btn" data-example="expr">Arithmetic</button>
+                                <button class="pg-example-btn" data-example="balanced">Balanced (</button>
+                                <button class="pg-example-btn" data-example="anbncn">aⁿbⁿ</button>
+                                <button class="pg-example-btn" data-example="custom">if-else</button>
+                            </div>
+                        </div>
+                        <textarea id="pgGrammarInput" class="source-input" style="min-height:180px" spellcheck="false">E → T E'
+E' → + T E' | ε
+T → F T'
+T' → * F T' | ε
+F → ( E ) | id | num</textarea>
+                        <div class="grammar-hint">One rule per line · Use <code>→</code> or <code>-></code> · <code>|</code> for alts · <code>ε</code> or <code>eps</code></div>
+                    </div>
+                    <div class="playground-card">
+                        <div class="pg-card-header">
+                            <i class="fas fa-keyboard"></i>
+                            <span>Input String</span>
+                            <span class="pg-hint-inline">Space-separated tokens</span>
+                        </div>
+                        <div class="pg-token-input-wrap">
+                            <input id="pgStringInput" class="pg-string-input" type="text" placeholder="e.g.  id + id * id" value="id + id * id" spellcheck="false">
+                        </div>
+                        <div id="pgTokenPreview" class="pg-token-preview"></div>
+                    </div>
+                    <div class="playground-card pg-controls-card">
+                        <button id="pgParseBtn" class="run-btn" style="width:100%">
+                            <i class="fas fa-play"></i> Parse String
+                        </button>
+                        <div class="pg-options">
+                            <label class="pg-toggle"><input type="checkbox" id="pgShowFirst" checked><span>Show FIRST/FOLLOW</span></label>
+                            <label class="pg-toggle"><input type="checkbox" id="pgShowTable" checked><span>Show Parsing Table</span></label>
+                            <label class="pg-toggle"><input type="checkbox" id="pgAnimated" checked><span>Animate steps</span></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="playground-right">
+                    <div id="pgResult" class="pg-result-panel">
+                        <div class="pg-idle">
+                            <div class="pg-idle-icon">✦</div>
+                            <p>Define a grammar, enter a string, and hit <strong>Parse String</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="pgAnalysisPanel" class="pg-analysis-panel hidden"></div>
+        </section>
+
+        <footer class="cyber-footer">
+            <div class="footer-content">
+                <div class="footer-logo">COMPILER<span class="accent">Visualizer</span> by Rahul Raj Singh </div>
+            </div>
+            <div class="footer-links">
+            <a href="https://github.com/rahulrajsinghwork15072005-a11y" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/rahul-raj-singh-57442a3b3/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="">Portfolio</a>
+            <a href="mailto:rahulrajsingh.work.15072005@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+        </div>
+        </footer>
+    </main>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <!-- Core engine: UMD modules usable in browser, Worker, and Node -->
+    <script src="grammar-engine.js"></script>
+    <script src="compiler-backend.js"></script>
+    <script src="grammar-library.js"></script>
+    <script src="viz.js"></script>
+    <script src="app-integration.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

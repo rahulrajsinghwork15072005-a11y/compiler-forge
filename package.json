@@ -1,0 +1,16 @@
+{
+  "name": "compiler-forge",
+  "version": "1.0.0",
+  "description": "Compiler Visualised — interactive compiler-design teaching tool: FIRST/FOLLOW, 6 parser families (LL1, LR0, SLR, LALR, CLR, Operator-Precedence), lexer→AST→TAC→optimisation→multi-target codegen (x86-64, ARM64, LLVM IR, WASM, VM). UMD for browser/Worker/Node.",
+  "main": "grammar-engine.js",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "test:engine": "node tests/engine.test.js",
+    "test:backend": "node tests/backend.test.js",
+    "start": "npx http-server -p 5501 -c-1"
+  },
+  "keywords": ["compiler", "parsing", "FIRST", "FOLLOW", "LL1", "LR0", "SLR", "LALR", "CLR", "operator-precedence", "TAC", "codegen", "UMD", "WebWorker"],
+  "author": "Rahul Raj Singh",
+  "license": "MIT",
+  "type": "commonjs"
+}
